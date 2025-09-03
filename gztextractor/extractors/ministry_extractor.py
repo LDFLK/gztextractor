@@ -1,13 +1,14 @@
+import demjson3
 import json
-from extractors.base_extractor import BaseExtractor
-from mergers.ministry_amendment_table import merge_minister_responses
-from prompts.ministry_prompts import INITIAL_PROMPT
+from gztextractor.extractors.base_extractor import BaseExtractor
+from gztextractor.mergers.ministry_merger import merge_minister_responses
+from gztextractor.prompts.ministry_prompts import INITIAL_PROMPT
 from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
 
-class MinistryAmendmentTableExtractor(BaseExtractor):
+class MinistryExtractor(BaseExtractor):
     def __init__(self):
         self.llm = ChatOpenAI(temperature=0, max_tokens = 2048)
         
@@ -32,7 +33,7 @@ class MinistryAmendmentTableExtractor(BaseExtractor):
                 print(f"Skipped page {idx+1} due to length.")
 
         merged_result = merge_minister_responses(all_result)
-        print(f'merged result : {all_result}')
+        print(f'merged result : {merged_result}')
         
         return merged_result
         

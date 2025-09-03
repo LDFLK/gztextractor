@@ -1,9 +1,12 @@
 import argparse
+from dotenv import load_dotenv
 from yaspin import yaspin
 
-from main import run_pipeline
+from gztextractor.main import run_pipeline
 
 def main():
+    # Load environment variables from a .env file if present
+    load_dotenv()
     parser = argparse.ArgumentParser(description="Gazette PDF Extractor CLI")
     parser.add_argument('--type', required=True, choices=['ministry-initial','ministry-amendment','ministry-amendment-table','persons'], help="Type of gazette to process")
     parser.add_argument('--pdf', required=True, help="Input PDF file path")

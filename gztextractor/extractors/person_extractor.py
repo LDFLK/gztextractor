@@ -1,12 +1,10 @@
-import json
-from extractors.base_extractor import BaseExtractor
-from prompts.ministry_amendment_prompts import INITIAL_PROMPT
+from gztextractor.extractors.base_extractor import BaseExtractor
+from gztextractor.prompts.person_prompts import INITIAL_PROMPT
 from langchain_openai import ChatOpenAI
 from langchain.prompts import PromptTemplate
 from langchain_core.output_parsers import StrOutputParser
 
-
-class MinistryAmendmentExtractor(BaseExtractor):
+class PersonExtractor(BaseExtractor):
     def __init__(self):
         self.llm = ChatOpenAI(temperature=0, max_tokens = 2048)
         
@@ -23,11 +21,10 @@ class MinistryAmendmentExtractor(BaseExtractor):
                 try:
                     result = chain.invoke({"docs": page.page_content})
                     result = result.replace("\n","")
-                    all_result.append(json.loads(result))
+                    all_result.append(result)
                 except Exception as e:
                     print(f"Error on page {idx+1}: {e}")
             else:
                 print(f"Skipped page {idx+1} due to length.")
-        
+
         return all_result
-        

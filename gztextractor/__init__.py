@@ -8,7 +8,7 @@ from .main import run_pipeline
 
 __version__ = "1.0.0"
 __author__ = "Lanka Data Foundation"
-__email__ = "your-email@example.com"
+__email__ = "dev@datafoundation.lk"
 
 # Export main functions for easy import
 __all__ = ["run_pipeline"]

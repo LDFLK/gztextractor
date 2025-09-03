@@ -15,15 +15,6 @@ This project is specific for Sri Lankan Gazette Data Extraction. Mainly for Mini
 pip install git+https://github.com/LDFLK/gztextractor.git
 ```
 
-### For Linux Users (Alternative Installation)
-If you encounter dependency issues, use the Linux-compatible requirements:
-```bash
-git clone https://github.com/LDFLK/gztextractor.git
-cd gztextractor
-pip install -r requirements_linux.txt
-pip install .
-```
-
 ### Development Setup
 #### Clone the repository
 ```bash
@@ -37,30 +28,24 @@ source venv/bin/activate  # On Linux/Mac
 # OR
 venv\Scripts\activate     # On Windows
 ```
-#### Install dependencies
+#### Install project (editable)
 ```bash
-pip install -r requirements_linux.txt  # For Linux
-# OR
-pip install -r requirements.txt        # For Windows
+pip install -e .
 ```
 
 ## 🚀 Usage
 
 ### Command Line Tool (After Installation)
 ```bash
-# Set your OpenAI API key
-export OPENAI_API_KEY="your-api-key-here"
+# 1) Create a .env file at the project root and add your OpenAI key
+echo "OPENAI_API_KEY=your-api-key-here" > .env
 
-# Extract ministry data
+# 2) Run the CLI (it auto-loads .env)
 gztextractor --type ministry-initial --pdf path/to/gazette.pdf --output results/
 
-# Extract person assignments
+# Other examples
 gztextractor --type persons --pdf path/to/gazette.pdf --output results/
-
-# Extract amendments
 gztextractor --type ministry-amendment --pdf path/to/gazette.pdf --output results/
-
-# Extract amendment tables
 gztextractor --type ministry-amendment-table --pdf path/to/gazette.pdf --output results/
 ```
 
@@ -81,13 +66,12 @@ result = run_pipeline(
 print(result)
 ```
 
-### Development Usage (Original Method)
-#### Set environment variable
+### Development Usage (from source)
 ```bash
-export OPENAI_API_KEY="your-api-key-here"
-```
-#### Run from source
-```bash
+# 1) Create .env with your key
+echo "OPENAI_API_KEY=your-api-key-here" > .env
+
+# 2) Run from source (auto-loads .env)
 python cli.py --type ministry-initial --pdf path_to_pdf --output output_directory
 
 # Available types: ministry-initial, ministry-amendment, ministry-amendment-table, persons
@@ -110,4 +94,4 @@ The project includes sample gazette PDF files in the `assets/pdf/` directory for
 
 - Python 3.8+
 - OpenAI API key
-- Dependencies listed in `requirements.txt` (Windows) or `requirements_linux.txt` (Linux)
+ - Dependencies are managed via `pyproject.toml` and installed automatically by pip

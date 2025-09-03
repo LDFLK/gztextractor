@@ -142,3 +142,13 @@ Issues = "https://github.com/LDFLK/gztextractor/issues"
 
 [project.scripts]
 gztextractor = "gztextractor.cli:main"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+include = ["gztextractor*"]
+exclude = ["assets*", "tests*", "examples*"]
+
+[tool.setuptools.dynamic]
+version = {attr = "gztextractor.__version__"}
